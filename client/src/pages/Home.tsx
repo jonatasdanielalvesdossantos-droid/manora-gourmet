@@ -198,11 +198,7 @@ export default function Home() {
 
       <header className="site-header">
         <a className="brand-lockup" href="#inicio" aria-label="MANORA GOURMET — início">
-          <span className="brand-symbol" aria-hidden="true"><span>M</span><Sparkles size={10} /></span>
-          <span className="brand-wordmark">
-            <span className="brand-name">MANORA</span>
-            <span className="brand-subtitle">G O U R M E T</span>
-          </span>
+          <img className="header-logo" src="/images/manora-logo-canva.png" alt="MANORA GOURMET" />
         </a>
         <nav className="desktop-nav" aria-label="Navegação principal">
           <a href="#inicio">Início</a>

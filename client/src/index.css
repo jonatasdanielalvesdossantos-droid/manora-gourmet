@@ -49,6 +49,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   backdrop-filter: blur(16px);
 }
 .brand-lockup { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.header-logo { display: block; width: 220px; height: 58px; object-fit: cover; object-position: center; }
 .brand-symbol { position: relative; display: grid; place-items: center; width: 39px; height: 39px; color: var(--gold); border: 1px solid #c9a35f; border-radius: 50% 50% 47% 47%; }
 .brand-symbol > span { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1; }
 .brand-symbol svg { position: absolute; right: -4px; top: -4px; color: #8f6091; fill: #faf7f1; }
@@ -317,6 +318,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .announcement-bar { min-height: 31px; gap: 7px; font-size: 8px; letter-spacing: .02em; }
   .announcement-bar span { gap: 4px; }
   .site-header { height: 70px; padding: 0 17px; }
+  .header-logo { width: 174px; height: 50px; }
   .brand-symbol { width: 34px; height: 34px; }
   .brand-symbol > span { font-size: 21px; }
   .brand-name { font-size: 17px; }
