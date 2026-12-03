@@ -550,3 +550,96 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .quantity-control { min-width: 66px; }
   .add-button { font-size: 7px; }
 }
+
+
+/* Atualização do banner MANORA: arte ampla sem corte, animação sutil e parallax acessível. */
+.hero-section {
+  min-height: 480px;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(20px, 3vw, 48px);
+  padding-top: 46px;
+  padding-bottom: 56px;
+}
+.hero-art-wrap {
+  width: min(100%, 610px);
+  padding: 0;
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  transition: transform .24s ease-out;
+  will-change: transform;
+}
+.hero-art-frame {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.hero-art-frame::before { display: none; }
+.hero-art-image {
+  aspect-ratio: auto;
+  object-fit: contain;
+  animation: hero-art-enter .85s cubic-bezier(.22, .74, .25, 1) both, hero-art-float 7.4s ease-in-out .85s infinite;
+}
+@keyframes hero-art-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes hero-art-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.012); }
+}
+.floating-whatsapp {
+  min-height: 46px;
+  gap: 8px;
+  border-color: rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  padding: 0 15px;
+  background: var(--whatsapp);
+  box-shadow: 0 6px 18px rgba(27, 72, 47, .24);
+  font-size: 11px;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.floating-whatsapp:hover {
+  background: #1c6942;
+  box-shadow: 0 8px 22px rgba(27, 72, 47, .3);
+}
+.floating-whatsapp.is-raised { bottom: 98px; }
+
+@media (max-width: 980px) {
+  .hero-section {
+    min-height: 430px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-section {
+    display: flex;
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 24px 20px 23px;
+  }
+  .hero-art-wrap { width: min(100%, 440px); margin: 0 auto; }
+  .hero-art-image {
+    animation-name: hero-art-enter, hero-art-float-mobile;
+    animation-duration: .85s, 8s;
+  }
+  .floating-whatsapp {
+    right: 16px;
+    bottom: 16px;
+    width: 46px;
+    min-height: 46px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .floating-whatsapp.is-raised { bottom: calc(82px + env(safe-area-inset-bottom)); }
+}
+
+@keyframes hero-art-float-mobile {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.008); }
+}

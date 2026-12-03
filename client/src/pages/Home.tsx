@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -61,6 +61,7 @@ export default function Home() {
   const [payment, setPayment] = useState<PaymentChoice>("Pix");
   const [changeChoice, setChangeChoice] = useState<"yes" | "no" | "">("");
   const [searchTerm, setSearchTerm] = useState("");
+  const heroArtRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -215,7 +216,28 @@ export default function Home() {
         </button>
       </header>
 
-      <section className="hero-section" id="inicio" aria-labelledby="hero-title">
+      <section
+        className="hero-section"
+        id="inicio"
+        aria-labelledby="hero-title"
+        onPointerMove={(event) => {
+          const heroArt = heroArtRef.current;
+          const supportsMouseParallax = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+          const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!heroArt || event.pointerType !== "mouse" || !supportsMouseParallax || prefersReducedMotion) return;
+
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (!bounds.width || !bounds.height) return;
+          const horizontal = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+          const vertical = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+          heroArt.style.setProperty("--parallax-x", `${(-horizontal * 3).toFixed(2)}px`);
+          heroArt.style.setProperty("--parallax-y", `${(-vertical * 2).toFixed(2)}px`);
+        }}
+        onPointerLeave={() => {
+          heroArtRef.current?.style.setProperty("--parallax-x", "0px");
+          heroArtRef.current?.style.setProperty("--parallax-y", "0px");
+        }}
+      >
         <div className="hero-glow hero-glow-one" aria-hidden="true" />
         <div className="hero-glow hero-glow-two" aria-hidden="true" />
         <div className="hero-copy">
@@ -228,21 +250,17 @@ export default function Home() {
           </div>
           <div className="hero-footnote"><span className="tiny-sparkle">✦</span> Feito para os dias que pedem um momento especial</div>
         </div>
-        <div className="hero-art-wrap" aria-label="Arte de referência da marca com garrafas de açaí">
+        <div ref={heroArtRef} className="hero-art-wrap">
           <div className="hero-art-frame">
-            <div className="hero-art-corner hero-art-corner-tl" />
-            <div className="hero-art-corner hero-art-corner-br" />
             <img
-              src="/images/manora-banner.jpg"
-              alt="Arte de referência da MANORA GOURMET com garrafas de açaí, paçoca e frutas"
+              src="/images/manora-hero.webp"
+              alt="Três garrafas de açaí MANORA GOURMET com frutas, gelo, respingos e o selo 100% Gelado."
               className="hero-art-image"
+              width={1376}
+              height={768}
               fetchPriority="high"
             />
-            <div className="hero-art-caption"><span>MANORA GOURMET</span><span>100% sabor</span></div>
           </div>
-          <div className="hero-medallion"><span>UMA PAUSA</span><strong>bem</strong><span>GELADA</span></div>
-          <span className="hero-spark hero-spark-a" aria-hidden="true">✦</span>
-          <span className="hero-spark hero-spark-b" aria-hidden="true">✧</span>
         </div>
         <a className="hero-scroll" href="#cardapio" aria-label="Descer para o cardápio"><span>DESLIZE PARA SABOREAR</span><ArrowDown size={15} /></a>
       </section>
@@ -291,7 +309,6 @@ export default function Home() {
                     style={{ objectPosition: product.imagePosition }}
                     loading="lazy"
                   />
-                  <span className="photo-note"><Sparkles size={12} /> Imagem ilustrativa</span>
                   <span className="product-index">0{index + 1}</span>
                 </div>
                 <div className="product-info">
