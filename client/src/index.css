@@ -645,3 +645,63 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   0%, 100% { transform: translateY(0) scale(1); }
   50% { transform: translateY(-4px) scale(1.008); }
 }
+
+/* Acabamento editorial premium inspirado na referência visual. */
+:root {
+  --manora-gold-soft: #e8c98f;
+  --manora-cream-warm: #fbf4e8;
+  --manora-leaf-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23d5ae69' stroke-width='2' opacity='.72'%3E%3Cpath d='M4 176C52 128 72 72 174 5'/%3E%3Cpath d='M35 144C22 117 14 103 0 95'/%3E%3Cpath d='M65 108C49 82 40 69 26 62'/%3E%3Cpath d='M94 78C86 52 80 39 70 31'/%3E%3C/g%3E%3Cg fill='%23642d70' opacity='.3'%3E%3Cellipse cx='20' cy='102' rx='10' ry='24' transform='rotate(-42 20 102)'/%3E%3Cellipse cx='47' cy='76' rx='10' ry='23' transform='rotate(-42 47 76)'/%3E%3Cellipse cx='78' cy='43' rx='9' ry='22' transform='rotate(-42 78 43)'/%3E%3Cellipse cx='126' cy='38' rx='10' ry='23' transform='rotate(43 126 38)'/%3E%3Cellipse cx='103' cy='70' rx='9' ry='22' transform='rotate(43 103 70)'/%3E%3C/g%3E%3Cg fill='%23d5ae69' opacity='.52'%3E%3Cellipse cx='20' cy='102' rx='5' ry='17' transform='rotate(-42 20 102)'/%3E%3Cellipse cx='47' cy='76' rx='5' ry='16' transform='rotate(-42 47 76)'/%3E%3Cellipse cx='126' cy='38' rx='5' ry='17' transform='rotate(43 126 38)'/%3E%3Cellipse cx='103' cy='70' rx='5' ry='16' transform='rotate(43 103 70)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.site-header {
+  box-shadow: 0 8px 24px rgba(24, 8, 31, .14);
+  border-bottom-color: rgba(232, 201, 143, .3);
+}
+.desktop-nav a::after { height: 2px; box-shadow: 0 0 8px rgba(232, 201, 143, .45); }
+.header-cart-button { border: 1px solid rgba(232, 201, 143, .28); border-radius: 999px; }
+.hero-section {
+  border-bottom: 1px solid rgba(232, 201, 143, .38);
+  background-image: var(--manora-leaf-art), var(--manora-leaf-art), radial-gradient(ellipse at 77% 65%, rgba(110, 53, 111, .53), transparent 39%), linear-gradient(116deg, #281032 0%, #32153e 48%, #26102f 100%);
+  background-position: -28px -24px, right bottom, center, center;
+  background-size: 190px 190px, 190px 190px, auto, auto;
+  background-repeat: no-repeat;
+}
+.hero-section::before { border-color: rgba(232, 201, 143, .35); }
+.hero-section::after { box-shadow: 0 0 0 25px rgba(224, 187, 121, .035), 0 0 0 58px rgba(224, 187, 121, .025); }
+.intro-strip { border-top: 1px solid rgba(213, 174, 105, .35); border-bottom-color: rgba(213, 174, 105, .32); background: linear-gradient(180deg, #fffdf8, var(--manora-cream-warm)); }
+.menu-section {
+  position: relative;
+  background-image: var(--manora-leaf-art), var(--manora-leaf-art), linear-gradient(180deg, rgba(255, 253, 248, .96), rgba(251, 244, 232, .96));
+  background-position: left bottom, right top, center;
+  background-size: 190px 190px, 190px 190px, auto;
+  background-repeat: no-repeat;
+}
+.section-heading h2, .fulfillment-heading h2 { text-shadow: 0 2px 0 rgba(255, 253, 248, .7); }
+.catalog-search, .catalog-category { border-color: rgba(190, 153, 91, .42); box-shadow: 0 5px 18px rgba(70, 36, 57, .04); }
+.product-card {
+  position: relative;
+  border-color: rgba(190, 153, 91, .38);
+  border-radius: 10px;
+  background: rgba(255, 253, 249, .94);
+  box-shadow: 0 12px 30px rgba(46, 26, 47, .08), 0 0 0 4px rgba(255, 253, 249, .58);
+}
+.product-card::before { position: absolute; z-index: 3; top: 0; right: 13%; left: 13%; height: 2px; background: linear-gradient(90deg, transparent, var(--manora-gold-soft), transparent); content: ""; }
+.product-photo { background: linear-gradient(135deg, #32153e, #5a2867); }
+.size-option.is-selected { border-color: #bb8d4d; box-shadow: inset 0 0 0 1px #bb8d4d, 0 3px 10px rgba(187, 141, 77, .12); }
+.add-button { box-shadow: 0 5px 12px rgba(44, 18, 56, .16); }
+.fulfillment-section {
+  background-image: var(--manora-leaf-art), var(--manora-leaf-art), linear-gradient(180deg, #fffdf8, #f7efe4);
+  background-position: left top, right bottom, center;
+  background-size: 170px 170px, 170px 170px, auto;
+  background-repeat: no-repeat;
+}
+.fulfillment-card { border-color: rgba(190, 153, 91, .38); box-shadow: 0 12px 28px rgba(65, 39, 57, .07); }
+.site-footer { border-top: 1px solid rgba(190, 153, 91, .35); background: #f1e7d9; }
+
+@media (max-width: 700px) {
+  .header-cart-button { border-color: rgba(232, 201, 143, .22); }
+  .hero-section { background-position: -48px -38px, right bottom, center, center; background-size: 110px 110px, 110px 110px, auto, auto; }
+  .menu-section { background-size: 105px 105px, 105px 105px, auto; }
+  .fulfillment-section { background-size: 100px 100px, 100px 100px, auto; }
+  .product-card { box-shadow: 0 8px 20px rgba(46, 26, 47, .08); }
+}
