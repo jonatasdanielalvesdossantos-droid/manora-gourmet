@@ -295,7 +295,12 @@ export default function Home() {
                   <span className="product-index">0{index + 1}</span>
                 </div>
                 <div className="product-info">
-                  <span className="product-category">{product.category}</span>
+                  <div className="product-label-row">
+                    <span className="product-category">{product.category}</span>
+                    {product.id === "acai-tradicional" && (
+                      <span className="product-badge"><Sparkles size={11} aria-hidden="true" /> Mais pedido</span>
+                    )}
+                  </div>
                   <h3>{product.name}</h3>
                   <p className="product-description">{product.description}</p>
                   <div className="size-picker" aria-label={`Escolha o tamanho para ${product.name}`}>

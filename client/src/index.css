@@ -137,6 +137,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .product-index { position: absolute; z-index: 2; top: 15px; left: 17px; color: rgba(255, 247, 231, .92); font-family: var(--serif); font-size: 16px; font-style: italic; }
 .product-info { padding: 25px 27px 26px; }
 .product-category { color: #9c7949; font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.product-label-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.product-badge { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; border: 1px solid #e7d7b5; border-radius: 999px; padding: 5px 8px; color: #4b3150; background: #fbf3e3; font-size: 8px; font-weight: 700; line-height: 1; letter-spacing: .04em; white-space: nowrap; }
 .product-info h3 { margin: 8px 0 8px; color: var(--plum); font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.2; }
 .product-description { min-height: 37px; margin: 0; color: #827983; font-size: 11px; line-height: 1.65; }
 .size-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 21px; }
