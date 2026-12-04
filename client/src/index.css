@@ -692,3 +692,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .header-cart-button { border-color: rgba(232, 201, 143, .22); }
   .product-card { box-shadow: 0 8px 20px rgba(46, 26, 47, .08); }
 }
+
+/* Mobile aprovado — arte completa do Canva aplicada somente em telas pequenas. */
+@media (max-width: 700px) {
+  .hero-section {
+    height: calc(100vw * 1.2025);
+    min-height: 0;
+    background-image: url('/images/canva-mobile-exact.webp');
+    background-size: 100% 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+  .hero-actions .button-gold svg { display: none; }
+  .hero-actions .button-gold { font-size: 12px; }
+}
