@@ -698,7 +698,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .hero-section {
     height: calc(100vw * 1.2025);
     min-height: 0;
-    background-image: url('/images/canva-mobile-exact.webp');
+    background-image: url('/images/canva-mobile-rendered-current.png');
     background-size: 100% 100%;
     background-position: center center;
     background-repeat: no-repeat;
